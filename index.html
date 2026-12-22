@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Für dich</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f3e2c7' d='M1 5h14v10H1z'/%3E%3Cpath fill='%23d92b1a' d='M7 5h2v10H7zM8 5C5 0 1 3 8 5c7-2 3-5 0 0'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--nacht:#12080a;--rot:#dc2c1b;--rot2:#a5170b;--papier:#f3e2c7;--licht:#ffe9cf;--leise:#cfae9c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--nacht);color:var(--licht);font:17px/1.5 "Avenir Next","Nunito Sans","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;border:0}
+button:focus-visible{outline:3px solid var(--licht);outline-offset:4px}
+
+/* Geschenk */
+#tuer{position:fixed;inset:0;z-index:5;overflow:hidden;background:var(--nacht)}
+#nacht{position:absolute;inset:0;background:url(laternen.jpg) center 20%/cover}
+#nacht::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 62%,#12080a00 20%,#12080acc 78%)}
+#dunkel{position:absolute;inset:0;background:#0b0405;opacity:0;will-change:opacity}
+#gruss{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:clamp(28px,8vh,84px) 20px clamp(26px,6vh,64px);pointer-events:none;transition:opacity .5s}
+h1{font-weight:700;font-size:clamp(36px,7vw,60px);line-height:1.05;margin:0;text-wrap:balance}
+#gruss p{margin:0;font-size:19px;max-width:32ch;text-wrap:balance}
+#raum{position:absolute;inset:0;perspective:1200px;perspective-origin:50% 50%}
+#kiste{will-change:transform}
+#kiste,#kiste .g{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d}
+#kiste .g{left:0;top:0}
+.f{position:absolute;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.papier{background-color:var(--papier);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cdefs%3E%3Cg id='c' fill='%23f3e2c7' stroke='%23dd9b80' stroke-width='1.3'%3E%3Ccircle r='27.4'/%3E%3Ccircle r='20'/%3E%3Ccircle r='12.6'/%3E%3Ccircle r='5'/%3E%3C/g%3E%3C/defs%3E%3Cuse href='%23c' x='0' y='0'/%3E%3Cuse href='%23c' x='56' y='0'/%3E%3Cuse href='%23c' x='28' y='14'/%3E%3Cuse href='%23c' x='0' y='28'/%3E%3Cuse href='%23c' x='56' y='28'/%3E%3Cuse href='%23c' x='28' y='42'/%3E%3Cuse href='%23c' x='0' y='56'/%3E%3Cuse href='%23c' x='56' y='56'/%3E%3C/svg%3E")}
+.f::after{content:"";position:absolute;inset:0;background:var(--s,none)}
+.band{position:absolute;background:linear-gradient(var(--r,90deg),var(--rot2),#ee4a35 28%,var(--rot) 60%,var(--rot2));box-shadow:0 0 5px #0005}
+.innen{background:#6a160d}
+#boden{background:#000;overflow:hidden}
+#boden img{width:100%;height:100%;object-fit:cover;display:block}
+#schatten{background:radial-gradient(closest-side,#000c,#0000);backface-visibility:visible}
+#schleife{position:absolute;left:50%;top:50%;overflow:visible;width:1px;height:1px;pointer-events:none}
+#funken{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#auf{position:absolute;left:50%;top:54%;width:min(78vw,640px);height:min(62vh,560px);transform:translate(-50%,-50%);background:none;border-radius:28px;-webkit-tap-highlight-color:transparent}
+#auf:disabled{cursor:default}
+#tuer.weg{opacity:0;transition:opacity .45s;pointer-events:none}
+
+/* Kino */
+main{min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:22px;padding:22px 0}
+#kino{position:relative;width:min(100%,calc((100vh - 200px)*16/9));min-width:min(100%,560px);margin:0 auto;aspect-ratio:16/9;background:#000}
+video{width:100%;height:100%;display:block;background:#000}
+#info{position:absolute;inset:auto 0 0;margin:0;padding:12px 16px;background:#12080ae6;text-align:center}
+#info:empty{display:none}
+#kapitel{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px max(5vw,16px) 14px;scrollbar-color:var(--rot) transparent}
+#kapitel button{flex:0 0 168px;scroll-snap-align:center;background:none;padding:0;text-align:left;color:var(--leise)}
+#kapitel img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;display:block;border-radius:6px;background:#2a1412;opacity:.72;transition:opacity .3s}
+#kapitel button:hover img,#kapitel .an img{opacity:1}
+#kapitel .an{color:#fff;font-weight:600}
+#kapitel .an img{box-shadow:0 0 0 3px var(--rot)}
+#kapitel span{display:flex;justify-content:space-between;gap:8px;padding-top:9px;font-size:15px}
+#kapitel time{font-variant-numeric:tabular-nums;font-weight:400;color:var(--leise)}
+</style>
+</head>
+<body>
+<section id="tuer">
+  <div id="nacht"></div><div id="dunkel"></div>
+  <div id="raum" aria-hidden="true"><div id="kiste"></div></div>
+  <canvas id="funken" aria-hidden="true"></canvas>
+  <div id="gruss"><h1>Frohe Weihnachten</h1><p id="hinweis" role="status">Mach den Ton an und tipp auf dein Geschenk.</p></div>
+  <button id="auf" aria-label="Geschenk auspacken"></button>
+</section>
+<main inert>
+  <div id="kino"><video id="film" controls playsinline preload="auto"></video><p id="info" role="status"></p></div>
+  <nav id="kapitel" aria-label="Kapitel"></nav>
+</main>
+<script>
+{
+const DAUER=825.800,START=[0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0, 130.0, 140.0, 150.0, 160.0, 170.0, 180.0, 190.0, 200.0, 210.0, 220.0, 230.0, 240.0, 250.0, 260.0, 270.0, 280.0, 290.0, 300.0, 310.0, 320.0, 330.0, 340.0, 350.0, 360.0, 370.0, 380.0, 390.0, 400.0, 410.0, 420.0, 430.0, 440.0, 450.0, 460.0, 470.0, 480.0, 490.0, 500.0, 510.0, 520.0, 530.0, 540.0, 550.0, 560.0, 570.0, 580.0, 590.0, 600.0, 610.0, 620.0, 630.0, 640.0, 650.0, 660.0, 670.0, 680.0, 690.0, 700.0, 710.0, 720.0, 730.0, 740.0, 750.0, 760.0, 770.0, 780.0, 790.0, 800.0, 810.0, 820.0],KAPITEL=[["Abflug", 0.0], ["Taichung", 26.37], ["Sonne-Mond-See", 53.37], ["Chiayi", 135.37], ["Teefelder", 173.37], ["Kenting", 225.37], ["Kaohsiung", 304.37], ["Nachtmarkt", 356.37], ["Xiaoliuqiu", 380.37], ["Okinawa", 414.37], ["Kerama-Inseln", 459.5], ["Roadtrip", 514.2], ["Jiufen", 646.3], ["Yangmingshan", 689.3], ["Taipei", 724.3], ["Letzter Tag", 770.3]];
+const $=i=>document.getElementById(i),v=$('film'),info=$('info');
+
+/* ---------- Dateien laden und mit dem Schluessel aus dem Link entschluesseln ---------- */
+const roh=location.hash.slice(1),schluessel=(async()=>{
+  const b=Uint8Array.from(atob(roh.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));
+  return crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
+})();
+schluessel.catch(()=>{});
+const lade=async u=>{
+  const r=await fetch(u);if(!r.ok)throw Error(r.status);
+  const b=await r.arrayBuffer();
+  return crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},await schluessel,b.slice(12));
+};
+const bild=async(im,u)=>{im.src=URL.createObjectURL(new Blob([await lade(u)],{type:'image/jpeg'}))};
+const datei=i=>`film/${String(i).padStart(3,'0')}.bin`;
+
+/* ---------- Film ---------- */
+const stueck=t=>{let i=START.length-1;while(i>0&&START[i]>t+.01)i--;return i};
+const ART='video/mp4; codecs="avc1.640029,mp4a.40.2"',MS=self.ManagedMediaSource||self.MediaSource;
+let springe,filmzeit=()=>v.currentTime;
+if(MS&&MS.isTypeSupported(ART)){
+  // Stuecke nacheinander in einen Puffer legen: laeuft ohne Luecke durch
+  const ms=new MS(),VOR=45,HINTER=40;let sb,laeuft=false,fehler=0,cache=new Map();
+  if(self.ManagedMediaSource)v.disableRemotePlayback=true;
+  v.src=URL.createObjectURL(ms);
+  const hole=i=>{if(!cache.has(i)){cache.set(i,lade(datei(i)));cache.get(i).catch(()=>cache.delete(i))}return cache.get(i)};
+  const fertig=()=>new Promise((ja,nein)=>{sb.addEventListener('updateend',ja,{once:true});sb.addEventListener('error',nein,{once:true})});
+  const drin=t=>{for(let k=0;k<v.buffered.length;k++)if(v.buffered.start(k)<=t+.15&&v.buffered.end(k)>t+.15)return v.buffered.end(k);return -1};
+  const fuelle=async()=>{
+    if(laeuft||!sb||ms.readyState==='closed')return;laeuft=true;
+    try{
+      for(;;){
+        const t=v.currentTime,ende=drin(t),ab=ende<0?t:ende;
+        if(ab>=DAUER-.3){if(ms.readyState==='open'&&!sb.updating)ms.endOfStream();break}
+        if(ende>=0&&ende-t>VOR)break;
+        const i=stueck(ab+.05),b=await hole(i);
+        if(i+1<START.length)hole(i+1).catch(()=>{});
+        if(drin(v.currentTime)<0&&stueck(v.currentTime)!==i)continue;       // inzwischen gesprungen
+        if(v.buffered.length&&v.buffered.start(0)<v.currentTime-HINTER-15){sb.remove(0,v.currentTime-HINTER);await fertig()}
+        sb.appendBuffer(b);await fertig();cache.delete(i);fehler=0;info.textContent='';
+        if(ende>=0&&drin(t)<=ende+.01)break;
+      }
+    }catch(e){
+      if(++fehler<6){info.textContent='Einen Moment, der Film lädt noch.';setTimeout(fuelle,1500*fehler)}
+      else info.textContent='Der Film lädt gerade nicht. Bitte prüf die Verbindung und lade die Seite neu.';
+    }
+    laeuft=false;
+  };
+  ms.addEventListener('sourceopen',()=>{if(sb)return;sb=ms.addSourceBuffer(ART);ms.duration=DAUER;fuelle()},{once:true});
+  for(const e of['timeupdate','seeking','waiting'])v.addEventListener(e,fuelle);
+  springe=t=>{v.currentTime=t};
+}else{
+  // Aeltere Geraete: ein Stueck nach dem anderen.
+  // Manche Browser zaehlen im Stueck ab 0, andere mit der echten Filmzeit: beides beruecksichtigen
+  let i=0,url;const vor=new Map(),basis=()=>i&&!(v.duration>START[i]+1)?START[i]:0;
+  const hol=n=>{if(!vor.has(n))vor.set(n,lade(datei(n)).then(b=>URL.createObjectURL(new Blob([b],{type:'video/mp4'}))));return vor.get(n)};
+  const zeig=async(n,t,los)=>{
+    i=n;const u=await hol(n);if(i!==n)return;if(url)URL.revokeObjectURL(url);url=u;vor.delete(n);v.src=u;
+    if(n+1<START.length)hol(n+1).catch(()=>{});
+    v.addEventListener('loadedmetadata',()=>{if(t!=null)v.currentTime=t-basis();if(los)v.play().catch(()=>{})},{once:true});
+  };
+  filmzeit=()=>v.currentTime+basis();
+  zeig(0,null,false).catch(()=>{});
+  v.addEventListener('ended',()=>{if(i+1<START.length)zeig(i+1,null,true)});
+  springe=t=>zeig(stueck(t),t,true);
+}
+
+/* ---------- Kapitel ---------- */
+const nav=$('kapitel'),zeit=t=>`${t/60|0}:${String(t%60|0).padStart(2,'0')}`;
+nav.append(...KAPITEL.map(([n,t],k)=>{
+  const b=document.createElement('button'),im=new Image(400,225),s=document.createElement('span'),z=document.createElement('time');
+  bild(im,`bild/${String(k).padStart(2,'0')}.bin`).catch(()=>{});im.alt='';z.textContent=zeit(t);s.append(n,z);b.append(im,s);
+  b.onclick=()=>{springe(t+.05);v.play().catch(()=>{})};return b}));
+let jetzt=-1;
+v.addEventListener('timeupdate',()=>{
+  let k=KAPITEL.length-1;const t=filmzeit();while(k>0&&KAPITEL[k][1]>t+.2)k--;
+  if(k===jetzt)return;nav.children[jetzt]?.classList.remove('an');nav.children[jetzt=k].classList.add('an');
+  const b=nav.children[k];nav.scrollTo({left:b.offsetLeft-nav.offsetLeft-(nav.clientWidth-b.clientWidth)/2,behavior:'smooth'});
+});
+
+/* ---------- Geschenk: 3D-Karton aus Flaechen, eine Zeitleiste steuert alles ---------- */
+const RINGE=18,kiste=$('kiste'),mach=(cls,par=kiste)=>{const e=document.createElement('div');e.className=cls;par.append(e);return e};
+let W,D,H,L,SEG,P,TIEF,OX=0,OY=0;                                                   // Breite, Tiefe, Hoehe, Deckelhoehe; Oeffnung = 16:9 wie der Film
+const lege=(e,w,h,tr)=>{e.style.cssText+=`;width:${w}px;height:${h}px;left:${-w/2}px;top:${-h/2}px;transform:${tr}`};
+const schatten=mach('f');schatten.id='schatten';
+const ringe=[...Array(RINGE)].map(()=>[...Array(4)].map(()=>mach('f innen')));
+const boden=mach('f');boden.id='boden';const bodenbild=new Image;bodenbild.alt='';boden.append(bodenbild);
+const aussen=[...Array(4)].map(()=>{const e=mach('f papier');e.b=mach('band',e);return e});
+const deckel=mach('g'),oben=mach('f papier',deckel),unten=mach('f innen',deckel),rand=[...Array(4)].map(()=>{const e=mach('f papier',deckel);e.b=mach('band',e);return e});
+const kreuz=[...Array(4)].map(()=>mach('band',oben));
+const NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.id='schleife';$('raum').after(svg);
+svg.innerHTML=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4614b"/><stop offset=".45" stop-color="#dc2c1b"/><stop offset="1" stop-color="#9c150a"/></linearGradient>
+<linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d0e06"/><stop offset="1" stop-color="#a51a0e"/></linearGradient></defs>
+<g id="sg"><g id="karte"><path d="M2 8C10 40 26 70 44 104" fill="none" stroke="#e8c98f" stroke-width="2.500"/><g transform="translate(34 84) rotate(9)"><path d="M0 14 16 0h112v52H16L0 38Z" fill="#fff8ea"/><circle cx="14" cy="26" r="4" fill="#7a4a2c"/><text x="70" y="34" text-anchor="middle" font-size="25" font-weight="600" fill="#a5170b" font-family="Snell Roundhand,Brush Script MT,cursive">Für dich</text></g></g>
+<path id="z1" fill="url(#g1)"/><path id="z2" fill="url(#g1)"/><path id="i1" fill="url(#g2)"/><path id="o1" fill="url(#g1)" fill-rule="evenodd"/><path id="i2" fill="url(#g2)"/><path id="o2" fill="url(#g1)" fill-rule="evenodd"/><rect id="kn" x="-19" y="-21" width="38" height="38" rx="11" fill="url(#g1)" stroke="#8e1409" stroke-opacity=".5"/></g>`;
+
+const kl=x=>Math.min(1,Math.max(0,x)),weich=x=>x*x*(3-2*x),zw=(a,b,x)=>a+(b-a)*x;
+const ph=(t,a,b)=>kl((t-a)/(b-a));
+const ENDE=5000;                                                // Millisekunden vom Klick bis zum Film
+
+function masse(){
+  const b=innerWidth,h=innerHeight;W=Math.min(b*.6,h*.43,470);D=W*9/16;H=W*.56;L=H*.24;P=W*2.6;$('raum').style.perspective=P+'px';
+  TIEF=Math.max(4.2,1.4*P*W/$('kino').getBoundingClientRect().width/H);      // so tief, dass der Rand am Ende hinter dem Betrachter liegt
+ 
+  const bb=W*.115,sch={o:'linear-gradient(100deg,#fff3,#0000 45%,#0001)',v:'linear-gradient(#0002,#0000 30%,#0002)',s:'linear-gradient(#0006,#0004 40%,#0007)'};
+  const seiten=[[W,`translateZ(${D/2}px)`,sch.v],[W,`rotateY(180deg) translateZ(${D/2}px)`,sch.v],[D,`rotateY(90deg) translateZ(${W/2}px)`,sch.s],[D,`rotateY(-90deg) translateZ(${W/2}px)`,sch.s]];
+  seiten.forEach(([w,tr,s],k)=>{lege(aussen[k],w,H,tr);aussen[k].style.setProperty('--s',s);aussen[k].b.style.cssText=`width:${bb}px;left:${w/2-bb/2}px;top:0;height:100%;transform-origin:50% 100%`});
+  // Innenfarbe: oben hell, zur Tiefe dunkler, ganz unten warmes Licht vom Bild; feine Goldlinien zeigen die Fahrt
+  SEG=H*TIEF/RINGE;const farbe=(x,q)=>{const g=Math.max(0,(x-.72)/.28)**2,m=(1-.62*Math.min(1,x*1.25))*q;return `rgb(${[168,34,20].map((c,n)=>Math.round(Math.min(255,c*m+[150,92,52][n]*g*q))).join()})`};
+  ringe.forEach((r,j)=>r.forEach((e,n)=>{const w=n<2?W:D,q=[1,.92,.74,.84][n];e.style.cssText=`width:${w}px;height:${SEG}px;left:${-w/2}px;top:${-SEG/2}px;background:linear-gradient(${farbe(j/RINGE,q)},${farbe((j+1)/RINGE,q)});box-shadow:${j%3===2?'inset 0 1.5px #ffd98a66':'none'}`}));
+  const W2=W+W*.035,D2=D+W*.035,R=[[W2,`translateZ(${D2/2}px)`,sch.v],[W2,`rotateY(180deg) translateZ(${D2/2}px)`,sch.v],[D2,`rotateY(90deg) translateZ(${W2/2}px)`,sch.s],[D2,`rotateY(-90deg) translateZ(${W2/2}px)`,sch.s]];
+  R.forEach(([w,tr,s],k)=>{lege(rand[k],w,L,tr);rand[k].style.setProperty('--s',s);rand[k].b.style.cssText=`width:${bb}px;left:${w/2-bb/2}px;top:0;height:100%;transform-origin:50% 100%`});
+  lege(oben,W2,D2,`rotateX(90deg) translateZ(${L/2}px)`);oben.style.setProperty('--s',sch.o);oben.style.boxShadow='0 0 0 1px #d9c5a4';lege(unten,W2,D2,`rotateX(-90deg) translateZ(${-L/2+1}px)`);
+  const q=(e,css)=>e.style.cssText=css;
+  q(kreuz[0],`left:0;width:50%;top:${D2/2-bb/2}px;height:${bb}px;--r:180deg;transform-origin:0 50%`);q(kreuz[1],`right:0;width:50%;top:${D2/2-bb/2}px;height:${bb}px;--r:180deg;transform-origin:100% 50%`);
+  q(kreuz[2],`top:0;height:50%;left:${W2/2-bb/2}px;width:${bb}px;transform-origin:50% 0`);q(kreuz[3],`bottom:0;height:50%;left:${W2/2-bb/2}px;width:${bb}px;transform-origin:50% 100%`);
+  lege(boden,W,D,'');lege(schatten,W*1.9,D*2.300,`translateY(${H/2+2}px) rotateX(90deg)`);
+  const c=$('funken'),dp=Math.min(2,devicePixelRatio||1);c.width=b*dp;c.height=h*dp;
+}
+
+function schleife(s,l){                                          // s: Groesse der Schlaufen, l: Laenge der Enden
+  const set=(i,d)=>$(i).setAttribute('d',d);
+  for(const [a,o,i,z] of[[-1,'o1','i1','z1'],[1,'o2','i2','z2']]){
+    const x=n=>(a*n*s).toFixed(1),y=n=>(n*s).toFixed(1),X=n=>(a*n*l).toFixed(1),Y=n=>(n*l).toFixed(1);
+    const loch=`M${x(34)} ${y(-24)}C${x(62)} ${y(-74)} ${x(140)} ${y(-86)} ${x(140)} ${y(-46)}C${x(140)} ${y(-14)} ${x(78)} ${y(-4)} ${x(34)} ${y(-24)}Z`;
+    set(i,loch);
+    set(o,`M0 0C${x(26)} ${y(-92)} ${x(168)} ${y(-128)} ${x(172)} ${y(-52)}C${x(174)} ${y(8)} ${x(72)} ${y(26)} 0 0Z`+loch);
+    set(z,`M${a*4} -6C${X(34)} ${Y(12)} ${X(66)} ${Y(30)} ${X(118)} ${Y(38)}L${X(112)} ${Y(58)}L${X(124)} ${Y(82)}C${X(70)} ${Y(74)} ${X(24)} ${Y(52)} ${a*-8} 12Z`);
+  }
+}
+
+const funken=[...Array(90)].map((_,i)=>({w:Math.random()*6.283,r:.15+Math.random()*.85,g:.5+Math.random(),h:Math.random(),f:['#ffd98a','#fff1d6','#ff7a5c','#ffb347'][i%4]}));
+function male(t){
+  const c=$('funken'),x=c.getContext('2d'),dp=c.width/innerWidth;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,innerWidth,innerHeight);
+  const auf=ph(t,1750,3300),fall=ph(t,3000,ENDE-150);if(!auf||fall>=1)return;
+  const mx=innerWidth/2+OX,my=innerHeight/2+OY,hoch=1-ph(t,2300,3300),R=Math.hypot(mx,my);
+  for(const f of funken){
+    // erst steigen Funken aus der Oeffnung, dann ziehen sie beim Fallen als Lichtstreifen nach aussen
+    const a1=kl((auf-f.h*.3)*1.5),y1=my+H*.1-a1*(H*1.500*f.g),x1=mx+Math.cos(f.w)*W*.5*f.r*(.5+a1);
+    const e=(fall*1.700+f.h)%1,r=R*(.05+e*e*1.200)*(.4+f.r*.6),s=fall>0?14+90*e*fall:0,cx=Math.cos(f.w),cy=Math.sin(f.w)*.8;
+    x.strokeStyle=x.fillStyle=f.f;
+    if(hoch>0){x.globalAlpha=hoch*Math.sin(Math.PI*a1)*.95;x.beginPath();x.arc(x1,y1,1.200+2.200*f.r,0,7);x.fill()}
+    if(fall>0){x.globalAlpha=Math.sin(Math.PI*kl(fall*1.040))*e*.8;x.lineWidth=1+1.800*e;x.beginPath();x.moveTo(mx+cx*r,my+cy*r);x.lineTo(mx+cx*(r+s),my+cy*(r+s));x.stroke()}
+  }
+  x.globalAlpha=1;
+}
+
+function zeichne(t,ruhe=0){
+  // Schleife zieht sich auf und faellt
+  const b=weich(ph(t,0,900)),weg=ph(t,700,1250);
+  schleife(1-b*.94,1+b*.85);
+  $('kn').style.transform=`scale(${1-.5*b})`;$('sg').style.opacity=1-weg*weg;
+  $('sg').style.transform=`translate(${weg*30}px,${weg*weg*150}px) rotate(${weg*16}deg)`;
+  // Baender rutschen herunter
+  const k=1-weich(ph(t,850,1400)),s=1-weich(ph(t,1150,1750));
+  kreuz[0].style.transform=kreuz[1].style.transform=`scaleX(${k})`;kreuz[2].style.transform=kreuz[3].style.transform=`scaleY(${k})`;
+  for(const e of[...rand,...aussen])e.b.style.transform=`scaleY(${s})`;
+  // Deckel hebt ab
+  const d=ph(t,1600,2750),dh=d*d*(1.6-.6*d),huepf=ruhe?Math.max(0,Math.sin(ruhe/1000*2.100))**12*W*.018:0;
+  deckel.style.transform=`translate3d(${dh*W*.55}px,${-H/2+L/2-W*.012-dh*W*1.700-huepf}px,${-dh*W*.7}px) rotateZ(${dh*38}deg) rotateX(${dh*50}deg)`;
+  deckel.style.opacity=1-ph(d,.72,1);deckel.style.visibility=d>=1?'hidden':'';
+  const KW=-24,KY=-31,atem=ruhe?Math.sin(ruhe/1000*1.3)*W*.008:0;
+  const by=-H/2-W*.016-huepf,bw=KW*Math.PI/180,bs=P/(P-by*Math.sin(bw));      // Schleifenpunkt oben auf dem Deckel, perspektivisch
+  svg.style.transform=`translateY(${(by*Math.cos(bw)+innerHeight*.06+atem)*bs}px) scale(${W/520*1.05*bs})`;svg.style.visibility=weg>=1?'hidden':'';
+  // Kamera kippt ueber die Oeffnung, dann freier Fall
+  const kip=weich(ph(t,1850,3150)),fall=ph(t,2900,ENDE),tief=1+(TIEF-1)*weich(ph(t,3060,3900));
+  const rx=zw(KW,-90,kip),ry=zw(KY,0,kip),rz=Math.sin(Math.PI*weich(fall))*-9;
+  const kino=$('kino').getBoundingClientRect(),ZT=H*tief,yB=-H/2+ZT,f=weich(fall)**1.150;
+  const s0=P/(P+yB),s1=kino.width/W,sk=s0*(s1/s0)**f,zB=P*(1-1/sk),z=kip<1&&fall<=0?0:zB+yB;
+  OX=(kino.left+kino.width/2-innerWidth/2)*f;OY=(kino.top+kino.height/2-innerHeight/2)*f;      // Fluchtpunkt wandert mit zum Film
+  $('raum').style.perspectiveOrigin=`calc(50% + ${OX}px) calc(50% + ${OY}px)`;
+  const wackel=ruhe?Math.sin(ruhe/1000*1.700)*.8:0;
+  kiste.style.transform=`translate3d(${OX}px,${zw(innerHeight*.06+atem,OY,kip)}px,${z}px) rotateZ(${rz}deg) rotateX(${rx}deg) rotateY(${ry+wackel}deg)`;
+  // Innenwaende in Ringen, damit nichts hinter die Kamera geraet
+  const seg=ZT/RINGE,kipp=Math.sin(-rx*Math.PI/180);
+  ringe.forEach((r,j)=>{
+    const y=-H/2+(j+.5)*seg,aus=d<=0||z-(y-seg/2)*kipp>P*.93,q=(seg+1)/SEG;
+    r.forEach((e,n)=>{e.style.visibility=aus?'hidden':'';if(!aus)e.style.transform=`translate3d(${[0,0,-W/2+.5,W/2-.5][n]}px,${y}px,${[-D/2+.5,D/2-.5,0,0][n]}px) rotateY(${[0,180,90,-90][n]}deg) scaleY(${q})`});
+  });
+  const vorn=z+H/2*kipp>P*.85;for(const e of aussen)e.style.visibility=vorn?'hidden':'';
+  boden.style.visibility=d>0?'':'hidden';
+  boden.style.transform=`translateY(${yB-.5}px) rotateX(90deg)`;
+  bodenbild.style.opacity=1-weich(ph(t,ENDE-750,ENDE-80));
+  schatten.style.opacity=1-kip;$('dunkel').style.opacity=weich(ph(t,1900,3400));
+  male(t);
+}
+
+masse();
+let los=0,fertig=false;const ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches;
+addEventListener('resize',()=>{if(!los){masse();zeichne(0)}});
+const start0=performance.now();
+const leer=()=>{if(los)return;zeichne(0,ruhig?0:performance.now()-start0+1);if(!ruhig)requestAnimationFrame(leer)};leer();
+lade('bild/boden.bin').then(b=>{bodenbild.src=URL.createObjectURL(new Blob([b],{type:'image/jpeg'}))}).catch(()=>{
+  $('hinweis').textContent=roh.length===43?'Das Geschenk klemmt gerade. Bitte lade die Seite neu.':'Diesem Link fehlt das letzte Stück. Bitte öffne ihn noch einmal ganz.';$('auf').disabled=true});
+
+const ankommen=()=>{
+  if(fertig)return;fertig=true;document.querySelector('main').inert=false;$('tuer').classList.add('weg');
+  v.play().catch(()=>{info.textContent='Tippe auf Wiedergabe, dann geht es los.';v.addEventListener('playing',()=>info.textContent='',{once:true})});
+  setTimeout(()=>$('tuer').remove(),600);v.focus({preventScroll:true});
+};
+$('auf').onclick=()=>{
+  if(los)return;los=performance.now();$('auf').disabled=true;$('gruss').style.opacity=0;scrollTo(0,0);
+  v.play().catch(()=>{});v.pause();                               // im Klick freischalten, damit der Ton spaeter von selbst startet
+  if(ruhig)return void setTimeout(ankommen,400);
+  const lauf=n=>{const t=n-los;zeichne(Math.min(t,ENDE));t<ENDE?requestAnimationFrame(lauf):ankommen()};requestAnimationFrame(lauf);
+  setTimeout(ankommen,ENDE+1500);                                 // falls der Browser die Animation anhaelt
+};
+}
+</script>
+</body>
+</html>
